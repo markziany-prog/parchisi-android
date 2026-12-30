@@ -42,40 +42,59 @@ body{min-height:100vh;box-sizing:border-box}
 body{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 body::before{content:"";flex:none;height:40px}
 canvas{flex:none;margin-top:auto;width:min(100vw,(100vh - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*.70);width:min(100vw,(100dvh - 120px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))*.70)}
-#ov.home{background:linear-gradient(#8fb4f0,#ffd9a0 45%,#f2a65e);font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
-#ov.home>div{background:none;width:min(100%,360px);max-width:360px;max-height:100%;box-sizing:border-box;padding:16px}
-.home h1{margin:0;font-size:clamp(3rem,18vw,4.4rem);color:#ffc928;-webkit-text-stroke:10px #6b2a12;paint-order:stroke fill;text-shadow:0 8px 0 #6b2a12;rotate:-3deg}
-.crew{display:flex;justify-content:center;align-items:flex-end;margin:18px 0}.crew svg{width:25%;max-width:80px}.crew svg:nth-child(3){scale:1.18}
-.plays{display:flex;flex-direction:column;gap:14px;padding:0 20px}
-.play,.dock button{font:700 1.45rem Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;color:#fff;background:linear-gradient(#f4713d,#d83c22);border:3px solid #ffd7a0;box-shadow:0 6px 0 #8c2414;cursor:pointer;text-shadow:0 2px 0 #8c2414}
-.play{border-radius:999px 70px 999px 70px;padding:12px}
-.dock{display:flex;justify-content:space-between;margin-top:28px}.dock button{width:58px;height:58px;border-radius:50%}
-.dock .off{filter:grayscale(1);opacity:.6}
-.play:active,.dock button:active{translate:0 4px;box-shadow:0 2px 0 #8c2414}
-
-/* Compact home menu for short phone screens: keep all main controls visible. */
-@media (max-height: 760px) {
-  #ov.home { padding: 6px; }
-  #ov.home > div { padding: 8px 12px; max-height: 100%; overflow-y: auto; }
-  .home img { width: min(28vw, 104px) !important; margin-bottom: 2px !important; }
-  .home h1 { font-size: clamp(1.9rem, 9vw, 2.65rem); line-height: 1.02; -webkit-text-stroke-width: 5px; text-shadow: 0 4px 0 #6b2a12; }
-  .home .crew { margin: 7px 0; }
-  .home .crew svg { width: 19%; max-width: 54px; }
-  .home .plays { gap: 8px; padding: 0 12px; }
-  .home .play { font-size: 1.15rem; padding: 8px 12px; box-shadow: 0 4px 0 #8c2414; }
-  .home .dock { margin-top: 14px; }
-  .home .dock button { width: 46px; height: 46px; }
+#ov.home{
+  background:radial-gradient(ellipse at 50% 12%,rgba(54,91,157,.55),transparent 42%),linear-gradient(155deg,#101a35 0%,#172746 52%,#111b32 100%);
+  font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;
+  padding:12px;box-sizing:border-box;overflow:hidden
 }
-@media (max-height: 600px) {
-  #ov.home > div { padding: 5px 10px; }
-  .home img { width: min(22vw, 76px) !important; }
-  .home h1 { font-size: clamp(1.65rem, 7vw, 2.1rem); }
-  .home .crew { margin: 3px 0; }
-  .home .crew svg { max-width: 40px; }
-  .home .plays { gap: 5px; }
-  .home .play { font-size: 1rem; padding: 6px 10px; }
-  .home .dock { margin-top: 8px; }
-  .home .dock button { width: 40px; height: 40px; }
+#ov.home::before,#ov.home::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px)}
+#ov.home::before{width:210px;height:210px;top:-105px;right:-75px;background:rgba(65,128,220,.13)}
+#ov.home::after{width:180px;height:180px;bottom:-90px;left:-75px;background:rgba(245,164,64,.10)}
+#ov.home>div{
+  position:relative;z-index:1;background:linear-gradient(160deg,rgba(31,49,82,.96),rgba(20,33,59,.98));
+  border:1px solid rgba(255,255,255,.13);border-radius:28px;
+  box-shadow:0 22px 55px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.08);
+  width:min(100%,360px);max-width:360px;max-height:100%;box-sizing:border-box;
+  padding:clamp(12px,3.5vh,22px) 20px;overflow:hidden
+}
+.home img{width:clamp(76px,22vw,112px)!important;height:auto;display:block;margin:0 auto 6px!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.3))!important}
+.home h1{margin:2px 0 0;font-size:clamp(2.15rem,10vw,2.8rem);line-height:1.04;letter-spacing:-1px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);rotate:0deg}
+.home .tagline{margin:6px 0 0;color:#aebfda;font:500 .88rem system-ui,sans-serif;letter-spacing:.2px}
+.home .crew{display:flex;justify-content:center;align-items:flex-end;margin:clamp(8px,2vh,14px) 0}
+.home .crew svg{width:19%;max-width:55px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.22))}
+.home .crew svg:nth-child(3){scale:1.12}
+.home .choose-label{margin:0 0 9px;color:#91a7c8;font:700 .68rem system-ui,sans-serif;letter-spacing:2px}
+.home .plays{display:flex;flex-direction:column;gap:9px;padding:0 3px}
+.home .play{
+  position:relative;border:1px solid rgba(255,255,255,.2);border-radius:15px;
+  padding:11px 16px;color:#fff;font:700 1.08rem Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif;
+  letter-spacing:.2px;background:linear-gradient(105deg,#397bd7,#2858a8);
+  box-shadow:0 5px 0 #183d78,0 8px 18px rgba(0,0,0,.16);cursor:pointer;text-shadow:none;
+  transition:filter .15s,transform .15s
+}
+.home .play:nth-child(2){background:linear-gradient(105deg,#e59a36,#bd6a20);box-shadow:0 5px 0 #814313,0 8px 18px rgba(0,0,0,.16)}
+.home .play:nth-child(3){background:linear-gradient(105deg,#29a783,#18775f);box-shadow:0 5px 0 #10533f,0 8px 18px rgba(0,0,0,.16)}
+.home .play:active{transform:translateY(3px);filter:brightness(.95);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.home .dock{display:flex;justify-content:center;gap:14px;margin-top:clamp(12px,2.8vh,20px)}
+.home .dock button{
+  width:43px;height:43px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+  color:#dce8fa;background:rgba(255,255,255,.08);box-shadow:none;
+  font:700 1.15rem system-ui,sans-serif;cursor:pointer
+}
+.home .dock button:active{background:rgba(255,255,255,.17);transform:translateY(2px)}
+.home .dock .off{opacity:.42;filter:grayscale(1)}
+@media(max-height:650px){
+  #ov.home>div{padding:9px 16px}
+  .home img{width:72px!important;margin-bottom:2px!important}
+  .home h1{font-size:2rem}
+  .home .tagline{font-size:.76rem;margin-top:3px}
+  .home .crew{margin:5px 0}
+  .home .crew svg{max-width:39px}
+  .home .choose-label{margin-bottom:6px}
+  .home .plays{gap:7px}
+  .home .play{padding:8px 12px;font-size:1rem}
+  .home .dock{margin-top:10px}
+  .home .dock button{width:37px;height:37px}
 }
 
 </style>
@@ -266,7 +285,7 @@ function show(h){$('ov').className='';$('ovb').innerHTML=h;$('ov').style.display
 function pawnArt(c,tilt,eye){return '<svg viewBox="0 0 80 100" style="rotate:'+tilt+'deg"><g stroke="#5a2410" stroke-width="4" stroke-linejoin="round"><path fill="'+c+'" d="M12 94Q8 80 24 70L30 50Q14 42 16 26Q20 4 40 4T64 26Q66 42 50 50L56 70Q72 80 68 94Z"/><g fill="#fff" stroke-width="2.5"><circle cx="30" cy="27" r="9"/><circle cx="50" cy="27" r="9"/></g></g><g fill="#2a1208"><circle cx="31" cy="29" r="4"/><circle cx="49" cy="29" r="4"/></g><path d="'+eye+'" fill="none" stroke="#5a2410" stroke-width="4" stroke-linecap="round"/></svg>'}
 function menu(){
  const flat='M21 18H38M42 18H59',cross='M21 15L37 21M59 15L43 21',up='M22 15Q30 11 36 16M44 16Q50 11 58 15';
- show('<img src="parchisi-icon.svg" alt="Ludo Classic: Family Game" style="width:min(48vw,180px);height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 5px 8px #54230b)"><h1>Ludo Classic</h1><div class="crew">'+pawnArt('#1e90ff',-8,up)+pawnArt('#ea4a37',-3,flat)+pawnArt('#fbc620',0,cross)+pawnArt('#22c955',7,flat)+'</div><div class="plays">'+[2,3,4].map(n=>'<button class="play" data-n="'+n+'">'+n+' players</button>').join('')+'</div><div class="dock"><button id="how" aria-label="How to play">?</button><button id="hs" aria-label="Sound">🔊</button><button id="hm" aria-label="Music">🎵</button></div>');
+ show('<img src="parchisi-icon.svg" alt="Ludo Classic" style="width:min(48vw,180px);height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 5px 8px #54230b)"><h1>Ludo Classic</h1><p class="tagline">A classic game. Great moments together.</p><div class="crew">'+pawnArt('#1e90ff',-8,up)+pawnArt('#ea4a37',-3,flat)+pawnArt('#fbc620',0,cross)+pawnArt('#22c955',7,flat)'+'</div><p class="choose-label">CHOOSE PLAYERS</p><div class="plays">'+[2,3,4].map(n=>'<button class="play" data-n="'+n+'">'+n+' players</button>').join('')+'</div><div class="dock"><button id="how" aria-label="How to play">?</button><button id="hs" aria-label="Sound">🔊</button><button id="hm" aria-label="Music">🎵</button></div>');
  $('ov').className='home';
  document.querySelectorAll('.play').forEach(b=>b.onclick=()=>start(+b.dataset.n));$('how').onclick=rules;
  [['hs','sndBtn'],['hm','musBtn']].forEach(([a,b])=>{const sync=()=>$(a).classList.toggle('off',$(b).classList.contains('off'));sync();$(a).onclick=()=>{$(b).click();sync()}});
