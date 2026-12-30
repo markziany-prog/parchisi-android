@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parchisi Arena</title>
+<title>Ludo Classic: Family Game</title>
 <link rel="icon" type="image/svg+xml" href="parchisi-icon.svg">
 <link rel="apple-touch-icon" href="parchisi-icon.svg">
 <style>
@@ -240,7 +240,7 @@ function show(h){$('ov').className='';$('ovb').innerHTML=h;$('ov').style.display
 function pawnArt(c,tilt,eye){return '<svg viewBox="0 0 80 100" style="rotate:'+tilt+'deg"><g stroke="#5a2410" stroke-width="4" stroke-linejoin="round"><path fill="'+c+'" d="M12 94Q8 80 24 70L30 50Q14 42 16 26Q20 4 40 4T64 26Q66 42 50 50L56 70Q72 80 68 94Z"/><g fill="#fff" stroke-width="2.5"><circle cx="30" cy="27" r="9"/><circle cx="50" cy="27" r="9"/></g></g><g fill="#2a1208"><circle cx="31" cy="29" r="4"/><circle cx="49" cy="29" r="4"/></g><path d="'+eye+'" fill="none" stroke="#5a2410" stroke-width="4" stroke-linecap="round"/></svg>'}
 function menu(){
  const flat='M21 18H38M42 18H59',cross='M21 15L37 21M59 15L43 21',up='M22 15Q30 11 36 16M44 16Q50 11 58 15';
- show('<img src="parchisi-icon.svg" alt="Parchisi Arena" style="width:min(48vw,180px);height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 5px 8px #54230b)"><h1>Parchisi Arena</h1><div class="crew">'+pawnArt('#1e90ff',-8,up)+pawnArt('#ea4a37',-3,flat)+pawnArt('#fbc620',0,cross)+pawnArt('#22c955',7,flat)+'</div><div class="plays">'+[2,3,4].map(n=>'<button class="play" data-n="'+n+'">'+n+' players</button>').join('')+'</div><div class="dock"><button id="how" aria-label="How to play">?</button><button id="hs" aria-label="Sound">🔊</button><button id="hm" aria-label="Music">🎵</button></div>');
+ show('<img src="parchisi-icon.svg" alt="Ludo Classic: Family Game" style="width:min(48vw,180px);height:auto;display:block;margin:0 auto 8px;filter:drop-shadow(0 5px 8px #54230b)"><h1>Ludo Classic: Family Game</h1><div class="crew">'+pawnArt('#1e90ff',-8,up)+pawnArt('#ea4a37',-3,flat)+pawnArt('#fbc620',0,cross)+pawnArt('#22c955',7,flat)+'</div><div class="plays">'+[2,3,4].map(n=>'<button class="play" data-n="'+n+'">'+n+' players</button>').join('')+'</div><div class="dock"><button id="how" aria-label="How to play">?</button><button id="hs" aria-label="Sound">🔊</button><button id="hm" aria-label="Music">🎵</button></div>');
  $('ov').className='home';
  document.querySelectorAll('.play').forEach(b=>b.onclick=()=>start(+b.dataset.n));$('how').onclick=rules;
  [['hs','sndBtn'],['hm','musBtn']].forEach(([a,b])=>{const sync=()=>$(a).classList.toggle('off',$(b).classList.contains('off'));sync();$(a).onclick=()=>{$(b).click();sync()}});
