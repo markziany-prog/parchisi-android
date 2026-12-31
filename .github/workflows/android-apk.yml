@@ -74,3 +74,5 @@ jobs:
           name: Ludo-Classic-Google-Play-AAB
           path: app/build/outputs/bundle/release/app-release.aab
           retention-days: 30
+
+# Trigger a fresh build after signing secrets are configured.
